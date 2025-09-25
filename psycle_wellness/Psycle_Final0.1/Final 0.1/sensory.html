@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="media/logo.png">
+  <title>Sensory Room – Choose Your Calm Space | Psycle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --btn-bg:#7bbef9;
+      --btn-bg-h:#5fa7e6;
+      --card-border:#bcdffb;
+      --text:#1e3d59;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html,body{
+      height:100%;width:100%;
+      background:linear-gradient(to bottom right,#c6e2ff,#eaf6ff);
+      color:#333;
+      font-family:'Outfit',sans-serif
+    }
+
+    /* TOP BUTTONS */
+    .top-bar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:center;
+      padding:1rem;
+    }
+    .top-bar a{
+      flex:1 1 auto;
+      padding:.6rem .9rem;
+      background:linear-gradient(135deg, #a8dff3, #fcefe3);
+      color:black;
+      text-decoration:none;
+      border-radius:10px;
+      font-weight:600;
+      font-size:.95rem;
+      box-shadow:0 6px 12px rgba(0,0,0,.08);
+      white-space:nowrap;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      min-width:160px;   /* sabko ek jaisa look */
+      transition:background-color .25s ease,transform .1s ease;
+    }
+    .top-bar a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    /* INTRO TEXT */
+    .intro h1{
+      color:var(--text);
+      font-size:clamp(1.8rem,4vw,3rem);
+      margin-bottom:1.4rem;
+      padding:0 1rem;
+    }
+
+    /* ROOM CARDS */
+    .room{
+      aspect-ratio:1/1;
+      background:rgba(255,255,255,.38);
+      -webkit-backdrop-filter:blur(6px);
+      backdrop-filter:blur(6px);
+      border:2px solid var(--card-border);
+      border-radius:20px;
+      display:flex;align-items:center;justify-content:center;
+      text-align:center;padding:10px;
+      color:var(--text);font-weight:600;
+      font-size:clamp(.9rem,1.2vw,1.05rem);
+      box-shadow:0 6px 14px rgba(0,0,0,.08);
+      cursor:pointer;user-select:none;
+      transition:transform .25s ease, background .25s ease;
+      width:100%;
+      height:100%;
+    }
+    .room:hover{transform:scale(1.04);background:rgba(255,255,255,.55)}
+    .room:focus-visible{outline:3px solid var(--btn-bg);outline-offset:3px}
+
+    /* SCENE DISPLAY */
+    .scene-container{
+      display:none;position:fixed;inset:0;z-index:100;height:100vh;width:100vw;
+    }
+    .scene-video{height:100%;width:100%;object-fit:cover}
+
+    /* SCENE CONTROLS */
+    .scene-controls{
+      position:fixed;
+      left:50%;
+      bottom:calc(env(safe-area-inset-bottom,0px) + 18px);
+      transform:translateX(-50%);
+      display:none;
+      gap:12px;flex-wrap:wrap;justify-content:center;
+      width:min(96vw,680px);z-index:300
+    }
+    .scene-controls button{
+      padding:.65rem 1rem;background:rgba(255,255,255,.85);border:none;border-radius:10px;font-weight:600;
+      font-size:.95rem;cursor:pointer;box-shadow:0 6px 12px rgba(0,0,0,.12);
+      transition:background .25s ease,transform .1s ease;
+      display:flex;align-items:center;gap:6px;
+      flex:1 1 45%;
+      min-width:140px;
+      justify-content:center;
+    }
+    .scene-controls button:hover{background:rgba(255,255,255,.95);transform:translateY(-1px)}
+    .scene-controls button:focus-visible{outline:2px solid var(--btn-bg);outline-offset:2px}
+
+    /* RESPONSIVE */
+    @media (max-width:768px){
+      .top-bar a{flex:1 1 100%;min-width:auto;}
+      .scene-controls button{flex:1 1 100%}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BUTTONS -->
+  <div class="top-bar" id="mainBackButton">
+    <a href="emotionalecho.html">Back</a>
+     <a href="resethub.html">Therapy Hub </a>
+    <a href="gazeflow.html">Next</a>
+   
+  </div>
+
+  <!-- INTRO SCREEN -->
+  <div class="intro d-flex flex-column align-items-center justify-content-center text-center" id="intro">
+    <h1>Choose Your Calm Space</h1>
+    <div class="room-options container">
+      <div class="row g-3 justify-content-center">
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="room btn" data-scene="forest" tabindex="0">🌲 Forest Cabin</div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="room btn" data-scene="beach" tabindex="0">🏝️ Beach Shore</div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="room btn" data-scene="clouds" tabindex="0">⛅ Cloud Room</div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="room btn" data-scene="fire" tabindex="0">🔥 Fireplace Den</div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="room btn" data-scene="rain" tabindex="0">🌧️ Rainy Day</div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="room btn" data-scene="stars" tabindex="0">🌌 Starry Sky</div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="room btn" data-scene="mountain" tabindex="0">🏞️ Mountain Lake</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE DISPLAY -->
+  <div class="scene-container" id="sceneContainer">
+    <video class="scene-video" id="sceneVideo" autoplay loop muted playsinline></video>
+    <audio id="sceneAudio" loop autoplay></audio>
+
+    <!-- SCENE CONTROLS -->
+    <div class="scene-controls d-flex flex-wrap justify-content-center" id="sceneControls">
+      <button class="btn d-flex align-items-center gap-1" id="backToSelection"><i class="fa-solid fa-arrow-left"></i> Back to Selection</button>
+      <button class="btn d-flex align-items-center gap-1" id="pauseResume"><i class="fa-solid fa-pause"></i> Pause</button>
+    </div>
+  </div>
+
+  <script>
+    const scenes = {
+      forest: { video: 'assets/forest.mp4', audio: 'assets/forest.mp3' },
+      beach: { video: 'assets/beach.mp4', audio: 'assets/beach.mp3' },
+      clouds: { video: 'assets/cloud.mp4', audio: 'assets/cloud.mp3' },
+      fire: { video: 'assets/fireplace.mp4', audio: 'assets/fireplace.mp3' },
+      rain: { video: 'assets/rain.mp4', audio: 'assets/rain.mp3' },
+      stars: { video: 'assets/stars.mp4', audio: 'assets/stars.mp3' },
+      mountain: { video: 'assets/mountain.mp4', audio: 'assets/montainroom.mp3' }
+    };
+
+    const rooms = document.querySelectorAll('.room');
+    const intro = document.getElementById('intro');
+    const sceneContainer = document.getElementById('sceneContainer');
+    const sceneVideo = document.getElementById('sceneVideo');
+    const sceneAudio = document.getElementById('sceneAudio');
+    const controls = document.getElementById('sceneControls');
+    const backToSelection = document.getElementById('backToSelection');
+    const pauseResume = document.getElementById('pauseResume');
+    const mainBackButton = document.getElementById('mainBackButton');
+
+    rooms.forEach(room => {
+      const activate = () => {
+        const selected = room.getAttribute('data-scene');
+        const scene = scenes[selected];
+        intro.classList.add('fade-out');
+        mainBackButton.style.display = 'none';
+        setTimeout(() => {
+          sceneVideo.src = scene.video;
+          sceneAudio.src = scene.audio;
+          sceneContainer.style.display = 'block';
+          setTimeout(() => { controls.style.display = 'flex'; }, 2000);
+        }, 1000);
+      };
+      room.addEventListener('click', activate);
+      room.addEventListener('keypress', e => { if (e.key === 'Enter' || e.key === ' ') activate(); });
+    });
+
+    backToSelection.addEventListener('click', () => {
+      sceneContainer.style.display = 'none';
+      sceneVideo.pause(); sceneAudio.pause();
+      sceneVideo.src = ''; sceneAudio.src = '';
+      intro.classList.remove('fade-out');
+      controls.style.display = 'none';
+      mainBackButton.style.display = 'flex';
+    });
+
+    pauseResume.addEventListener('click', () => {
+      if (sceneVideo.paused) {
+        sceneVideo.play(); sceneAudio.play();
+        pauseResume.innerHTML = '<i class="fa-solid fa-pause"></i> Pause';
+      } else {
+        sceneVideo.pause(); sceneAudio.pause();
+        pauseResume.innerHTML = '<i class="fa-solid fa-play"></i> Resume';
+      }
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

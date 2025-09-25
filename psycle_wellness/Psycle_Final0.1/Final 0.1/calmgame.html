@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calm Games - Psycle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/png" href="media/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+      overflow-x: hidden;
+      color: #333;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-bottom: 30px;
+    }
+
+    .top-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .top-buttons a {
+      padding: 10px 18px;
+      background-color: #b39ddb;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      min-width: 140px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .top-buttons a:hover { background-color: #9575cd; }
+
+    header { text-align: center; padding: 10px 16px; }
+    header h1 { font-size: 2rem; margin-bottom: 10px; }
+    header p { font-size: 1rem; color: #555; margin-top: 4px; }
+
+    .tabs-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin: 18px 12px;
+      flex-wrap: wrap;
+    }
+
+    .sound-toggle {
+      font-size: 1.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      outline: none;
+      color: #ab47bc;
+      transition: transform 0.2s;
+      padding: 6px;
+    }
+    .sound-toggle:hover { transform: scale(1.15); }
+
+    .tabs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    .tabs button {
+      background-color: #ce93d8;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      white-space: nowrap;
+    }
+    .tabs button:hover, .tabs button.active { background-color: #ab47bc; }
+
+    .game-section {
+      display: none;
+      min-height: 60vh;
+      margin: 0 auto;
+      max-width: 900px;
+      position: relative;
+      background: rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .game-section.active { display: block; }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #6a1b9a, #4a148c);
+      box-shadow: 0 0 12px rgba(0,0,0,0.6);
+      cursor: pointer;
+      border: 2px solid #311b92;
+      pointer-events: auto;
+      animation: floatMove linear infinite;
+    }
+    @keyframes floatMove {
+      0% { transform: translate(0, 0); opacity: 0.8; }
+      50% { transform: translate(30px, -40px); opacity: 1; }
+      100% { transform: translate(-30px, 40px); opacity: 0.8; }
+    }
+
+    .splash {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      animation: splashAnim 0.4s ease-out forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+    @keyframes splashAnim {
+      0% { transform: scale(0.5); opacity: 1; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+
+    #memory { padding-bottom: 20px; }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      justify-content: center;
+      margin-top: 24px;
+      margin-bottom: 24px;
+      padding: 0 8px;
+    }
+    .memory-card {
+      background-color: #fff;
+      height: 90px;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      user-select: none;
+    }
+    .memory-card:hover { transform: scale(1.03); }
+
+    .nav-buttons {
+      margin-top: 20px;
+      text-align: center;
+      padding: 18px 12px 10px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .nav-buttons button, .nav-buttons a {
+      padding: 10px 18px;
+      background-color: #b39ddb;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      margin: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      min-width: 140px;
+      text-align: center;
+    }
+    .nav-buttons button:hover, .nav-buttons a:hover { background-color: #9575cd; }
+
+    .message {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 1.15rem;
+      color: #444;
+    }
+
+    .breathing-circle {
+      margin: 20px auto;
+      width: 140px;
+      height: 140px;
+      background: #ffffff88;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 140px;
+      font-size: 1.2rem;
+      animation: breathe 6s ease-in-out infinite;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    @keyframes breathe {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.5); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      .top-buttons { flex-direction: column; align-items: stretch; }
+      .top-buttons a { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-buttons">
+    <a href="breathe.html">Back</a>
+    <a href="emotionalecho.html">Next</a>
+  </div>
+
+  <header>
+    <h1>Relaxing Mini Games</h1>
+    <p>Take a break and unwind with simple, mindful games 🎮</p>
+  </header>
+
+  <div class="tabs-wrapper">
+    <button class="sound-toggle" onclick="toggleSound()" id="soundIcon">🔊</button>
+    <div class="tabs">
+      <button onclick="showGame('bubble')" class="active">Bubble Pop</button>
+      <button onclick="showGame('memory')">Memory Match</button>
+      <button onclick="showGame('breathe')">Breathe Square</button>
+    </div>
+  </div>
+
+  <div class="game-section active" id="bubble">
+    <div class="message">Pop bubbles to release stress 💧</div>
+  </div>
+
+  <div class="game-section" id="memory">
+    <div class="message">Tap to reveal and match cards ✨</div>
+    <div class="memory-grid" id="memoryGrid"></div>
+  </div>
+
+  <div class="game-section" id="breathe">
+    <div class="message">Inhale... Exhale... Relax 🌀</div>
+    <div class="breathing-circle" id="circle">Inhale</div>
+  </div>
+
+  <div class="nav-buttons">
+    <button onclick="location.href='quote.html'">🌿 Quote</button>
+    <button onclick="location.href='stretch.html'">🧘 Try Stretch</button>
+    <button onclick="location.href='resethub.html'">🔄 Therapy Hub</button>
+  </div>
+
+  <audio id="popSound" src="sounds/bubblepop.mp3"></audio>
+  <audio id="splashSound" src="https://cdn.pixabay.com/download/audio/2022/02/23/audio_c0013f4765.mp3?filename=water-splash-140381.mp3"></audio>
+  <audio id="cardClick" src="sounds/cardswitch.mp3"></audio>
+
+  <script>
+    function showGame(gameId) {
+      document.querySelectorAll('.game-section').forEach(g => g.classList.remove('active'));
+      document.querySelectorAll('.tabs button').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(gameId).classList.add('active');
+      try { event.target.classList.add('active'); } catch (e) {}
+    }
+
+    const bubbleContainer = document.getElementById('bubble');
+    const popSound = document.getElementById('popSound');
+    const splashSound = document.getElementById('splashSound');
+    const cardClick = document.getElementById('cardClick');
+    const allAudios = [popSound, splashSound, cardClick];
+
+    const bubbleColors = ['#4a148c', '#6a1b9a', '#7b1fa2', '#8e24aa', '#311b92'];
+
+    function createBubble() {
+      if (!bubbleContainer.classList.contains('active')) return;
+      const bubble = document.createElement('div');
+      const size = Math.random() * 40 + 25;
+      bubble.className = 'bubble';
+      bubble.style.width = bubble.style.height = `${size}px`;
+
+      const containerRect = bubbleContainer.getBoundingClientRect();
+      const left = Math.random() * (containerRect.width - size);
+      const top = Math.random() * (containerRect.height - size);
+      bubble.style.left = `${left}px`;
+      bubble.style.top = `${top}px`;
+
+      bubble.style.background = bubbleColors[Math.floor(Math.random() * bubbleColors.length)];
+      bubble.style.animationDuration = `${Math.random() * 6 + 4}s`;
+
+      bubble.addEventListener('click', (e) => {
+        popSound.currentTime = 0;
+        splashSound.currentTime = 0;
+        popSound.play();
+        splashSound.play();
+
+        const splash = document.createElement('div');
+        splash.className = 'splash';
+        splash.style.left = `${e.clientX - 30}px`;
+        splash.style.top = `${e.clientY - 30 + window.scrollY}px`;
+
+        document.body.appendChild(splash);
+        setTimeout(() => splash.remove(), 400);
+        bubble.remove();
+      });
+
+      bubbleContainer.appendChild(bubble);
+      setTimeout(() => { if (bubble.parentElement) bubble.remove(); }, 10000);
+    }
+
+    setInterval(() => {
+      for (let i = 0; i < 3; i++) createBubble();
+    }, 500);
+
+    const circle = document.getElementById("circle");
+    const breathingText = ["Inhale", "Hold", "Exhale", "Hold"];
+    let index = 0;
+    setInterval(() => {
+      if (document.getElementById("breathe").classList.contains("active")) {
+        circle.textContent = breathingText[index % breathingText.length];
+        index++;
+      }
+    }, 3000);
+
+    const emojis = ['🍀','🌼','🍄','🌸','🍁','🌻','☘️','🌹'];
+    let cardValues = [...emojis, ...emojis];
+    let flipped = [];
+    const grid = document.getElementById('memoryGrid');
+
+    function initMemoryGame() {
+      grid.innerHTML = '';
+      cardValues = [...emojis, ...emojis]; 
+      cardValues.sort(() => 0.5 - Math.random());
+      cardValues.forEach((val) => {
+        const card = document.createElement('div');
+        card.className = 'memory-card';
+        card.dataset.value = val;
+        card.textContent = '';
+        card.addEventListener('click', () => flipCard(card));
+        grid.appendChild(card);
+      });
+    }
+    function flipCard(card) {
+      if (flipped.length >= 2 || card.textContent) return;
+      card.textContent = card.dataset.value;
+      cardClick.currentTime = 0;
+      cardClick.play();
+      flipped.push(card);
+      if (flipped.length === 2) {
+        const [a, b] = flipped;
+        if (a.dataset.value === b.dataset.value) {
+          flipped = [];
+        } else {
+          setTimeout(() => {
+            a.textContent = '';
+            b.textContent = '';
+            flipped = [];
+          }, 800);
+        }
+      }
+    }
+    initMemoryGame();
+
+    function toggleSound() {
+      const icon = document.getElementById('soundIcon');
+      const isMuted = allAudios[0].muted;
+      allAudios.forEach(a => a.muted = !isMuted);
+      icon.textContent = isMuted ? '🔊' : '🔇';
+    }
+  </script>
+</body>
+</html>

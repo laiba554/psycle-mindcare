@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/png" href="media/logo.png">
+  <title>Emotion to Motivation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #f3e5f5);
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .therapy-card {
+      position: relative;
+      background: white;
+      padding: 50px 20px 30px;
+      border-radius: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .therapy-card h2 {
+      color: #4a148c;
+      margin-bottom: 15px;
+    }
+
+    #status {
+      font-size: 1.1rem;
+      color: #555;
+      margin: 10px 0;
+    }
+
+    #quote {
+      margin-top: 20px;
+      font-style: italic;
+      color: #4a148c;
+      font-weight: 500;
+    }
+
+    .circle {
+      width: 80px;
+      height: 80px;
+      margin: 20px auto;
+      background: #ce93d8;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.7; }
+    }
+
+    .btn-custom {
+      padding: 12px 30px;
+      font-size: 1rem;
+      border-radius: 25px;
+      background-color: #9575cd;
+      color: white;
+      border: none;
+      margin-top: 10px;
+    }
+
+    .btn-custom:hover {
+      background-color: #7e57c2;
+    }
+
+    .hidden { display: none; }
+
+    /* Top buttons */
+    .top-btn {
+      position: absolute;
+      top: 15px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background-color: #ba68c8;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background-color 0.3s;
+    }
+    .top-btn:hover { background-color: #ab47bc; }
+    .btn-left { left: 15px; }
+    .btn-right { right: 15px; }
+
+    /* Therapy Hub button under Start Listening */
+    .therapyhub-btn {
+      margin-top: 20px;
+      display: inline-block;
+      padding: 10px 25px;
+      border-radius: 25px;
+      background-color: #ba68c8;
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: background-color 0.3s;
+    }
+    .therapyhub-btn:hover { background-color: #ab47bc; }
+
+    @media (max-width: 576px) {
+      .top-btn {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+      }
+      .therapyhub-btn {
+        font-size: 0.9rem;
+        padding: 8px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="therapy-card">
+    <!-- Top Buttons -->
+    <a href="calmgame.html" class="top-btn btn-left">Back</a>
+    <a href="sensory.html" class="top-btn btn-right">Next</a>
+
+    <h2>🎤 Speak Your Heart</h2>
+
+    <p id="status">Click below to begin speaking</p>
+    <div class="circle hidden" id="listeningCircle"></div>
+
+    <button class="btn btn-custom" id="startBtn">Start Listening</button>
+    <button class="btn btn-danger hidden" id="stopBtn">Stop</button>
+
+    <!-- Therapy Hub under Start Listening -->
+    <div>
+      <a href="resethub.html" class="therapyhub-btn">🔄 Therapy Hub</a>
+    </div>
+
+    <p id="quote"></p>
+  </div>
+
+  <script>
+    let recognition;
+    const startBtn = $('#startBtn');
+    const stopBtn = $('#stopBtn');
+    const status = $('#status');
+    const quote = $('#quote');
+    const circle = $('#listeningCircle');
+
+    const responses = [
+      {
+        keywords: ["depressed", "make my parents proud", "parents", "family"],
+        text: "Wanting to make your parents proud shows your pure heart. Remember, your effort matters more than any result. Keep going!"
+      },
+      {
+        keywords: ["lost", "competition", "i lost"],
+        text: "Losing doesn’t mean you’re not good. It means you were brave enough to try. Winners fail more than others even try."
+      },
+      {
+        keywords: ["loved someone", "she left", "he left", "heartbreak", "relationship"],
+        text: "Your love was true, and that’s something to be proud of. One heartbreak doesn't define your worth. You will love and be loved again."
+      },
+      {
+        keywords: ["tired", "exhausted", "no energy"],
+        text: "It’s okay to rest. Resting is not quitting. Take your time — you deserve peace."
+      },
+      {
+        keywords: ["fail", "failure", "i failed"],
+        text: "Failure isn’t the end. It’s part of the path. You’ve grown stronger already. Now rise again!"
+      },
+      {
+        keywords: ["anxious", "scared", "nervous", "panic"],
+        text: "Anxiety is a sign you care. Breathe slowly. You’ve survived 100% of your hardest days."
+      },
+      {
+        keywords: ["alone", "lonely", "nobody"],
+        text: "You may feel alone, but you're not invisible. You're seen. You're needed. You're enough."
+      },
+      {
+        keywords: ["sad", "crying", "hurt"],
+        text: "Sadness is temporary. Let it flow, and let it go. Sunshine returns after every storm."
+      }
+    ];
+
+    function getCustomQuote(text) {
+      text = text.toLowerCase();
+      for (const response of responses) {
+        for (const keyword of response.keywords) {
+          if (text.includes(keyword)) {
+            return response.text;
+          }
+        }
+      }
+      return "Whatever you're going through, you're stronger than you think. Believe in your comeback. 🌈";
+    }
+
+    function startRecognition() {
+      if (!('webkitSpeechRecognition' in window)) {
+        alert("Your browser does not support speech recognition. Please use Chrome or Edge.");
+        return;
+      }
+
+      recognition = new webkitSpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = function () {
+        status.text("Listening...");
+        startBtn.addClass('hidden');
+        stopBtn.removeClass('hidden');
+        circle.removeClass('hidden');
+        quote.text('');
+      };
+
+      recognition.onresult = function (event) {
+        const userSpeech = event.results[0][0].transcript;
+        const result = getCustomQuote(userSpeech);
+        quote.text(result);
+        stopRecognition();
+      };
+
+      recognition.onerror = function () {
+        status.text("Could not understand. Try again.");
+        stopRecognition();
+      };
+
+      recognition.start();
+    }
+
+    function stopRecognition() {
+      if (recognition) recognition.stop();
+      status.text("Click below to begin speaking");
+      startBtn.removeClass('hidden');
+      stopBtn.addClass('hidden');
+      circle.addClass('hidden');
+    }
+
+    startBtn.on('click', startRecognition);
+    stopBtn.on('click', stopRecognition);
+  </script>
+</body>
+</html>

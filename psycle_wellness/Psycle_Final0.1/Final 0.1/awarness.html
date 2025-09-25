@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="media/logo.png">
+    <title>Mental Health Awareness | Psycle</title>
+    <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- ✅ Bootstrap JS (for dropdown, collapse, modal, etc.) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Nunito', sans-serif;
+        background: linear-gradient(to right, #e0f7fa, #fce4ec);
+        color: #333;
+        padding: 20px;
+      }
+
+      /* ✅ Navbar Styling */
+nav.navbar {
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-brand img {
+  height: 50px;
+  width: auto;
+  margin-right: 10px;
+  object-fit: contain;
+  vertical-align: middle;
+  border-radius: 8px;
+}
+
+.navbar-brand span {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin-top: 2px;
+}
+
+.dropdown-menu {
+  border-radius: 8px;
+  padding: 0.5rem 0;
+  min-width: 180px;
+  text-align: left;
+}
+
+.dropdown-menu a {
+  font-size: 0.95rem;
+  padding: 8px 16px;
+  transition: background-color 0.2s;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f0faff;
+}
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      header h1 {
+        font-size: 2.8rem;
+        color: #4a4e69;
+        margin-bottom: 10px;
+      }
+
+      header p {
+        font-size: 1.2rem;
+        color: #5c5f66;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: #ffffffcc;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        backdrop-filter: blur(5px);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+      }
+
+      .card h2 {
+        font-size: 1.4rem;
+        margin: 15px 0 10px;
+        color: #333;
+      }
+
+      .card p {
+        font-size: 0.95rem;
+        margin: 10px 0;
+        line-height: 1.5;
+      }
+
+      .card ul {
+        padding-left: 20px;
+        margin: 10px 0;
+        text-align: left;
+      }
+
+      .card ul li {
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+      }
+
+      .card .emoji {
+        font-size: 2rem;
+      }
+
+      .action-buttons {
+        text-align: center;
+        margin: 40px 0;
+      }
+
+      .action-buttons a {
+        display: inline-block;
+        margin: 8px;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s ease;
+        font-size: 1rem;
+      }
+
+      .btn-appointment {
+        background-color: #219ebc;
+        color: #fff;
+      }
+      .btn-appointment:hover {
+        background-color: #126782;
+        color: #fff;
+      }
+
+      .btn-chatbot {
+       background-color: #219ebc;
+        color: #fff;
+      }
+      .btn-chatbot:hover {
+        background-color: #126782;
+        color: #fff;
+      }
+
+      footer {
+        margin-top: 40px;
+        text-align: center;
+        font-size: 0.95rem;
+        color: #5c5f66;
+        padding: 15px 0;
+        border-top: 1px solid #ccc;
+      }
+
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 2rem;
+        }
+        header p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    
+    <!-- Navbar -->
+    <!-- ✅ Bootstrap Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-light">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="media/logo.png" alt="Logo">
+      <span class="fw-bold">Psycle</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="awarness.html">Awareness</a></li>
+        <li class="nav-item"><a class="nav-link" href="appointment.html">Appointments</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link active" href="chatbot.html">AI Assistant</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Explore Tools
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="toolsDropdown">
+            <li><a class="dropdown-item" href="resethub.html">Therapy Hub</a></li>
+            <li><a class="dropdown-item" href="breathe.html">Breathing</a></li>
+            <li><a class="dropdown-item" href="calmgame.html">Calm Game</a></li>
+            <li><a class="dropdown-item" href="sensory.html">Sensory Space</a></li>
+            <li><a class="dropdown-item" href="candle.html">Virtual Candle</a></li>
+            <li><a class="dropdown-item" href="gazeflow.html">Gaze Flow</a></li>
+            <li><a class="dropdown-item" href="emotionalecho.html">Speak Your Heart</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <!-- Header -->
+    <header>
+      <h1 style="margin-top: 80px;">Mental Health Awareness</h1>
+      <p>You are not alone. Understanding your mind is the first step toward healing.</p>
+    </header>
+
+    <!-- Card Grid -->
+    <div class="card-grid">
+
+      <!-- Depression -->
+      <div class="card">
+        <div class="emoji">😢</div>
+        <h2>Depression</h2>
+        <p>A mood disorder causing persistent sadness, loss of interest, and emotional numbness. It can affect how you think, feel, and handle daily activities.</p>
+        <ul>
+          <li>Low energy or fatigue</li>
+          <li>Loss of pleasure in activities</li>
+          <li>Feeling hopeless or empty</li>
+          <li>Changes in sleep or appetite</li>
+        </ul>
+        <p><em>If you experience these signs, consider speaking to a psychologist.</em></p>
+      </div>
+
+      <!-- Anxiety -->
+      <div class="card">
+        <div class="emoji">😰</div>
+        <h2>Anxiety Disorder</h2>
+        <p>Characterized by excessive worry, restlessness, and tension even when there is little or no reason to worry.</p>
+        <ul>
+          <li>Rapid heartbeat</li>
+          <li>Restlessness or irritability</li>
+          <li>Trouble concentrating</li>
+          <li>Difficulty sleeping</li>
+        </ul>
+        <p><em>If you experience these signs, consider speaking to a psychologist.</em></p>
+      </div>
+
+      <!-- OCD -->
+      <div class="card">
+        <div class="emoji">🔁</div>
+        <h2>OCD</h2>
+        <p>Obsessive Compulsive Disorder involves unwanted thoughts (obsessions) and repetitive behaviors (compulsions) that you feel driven to perform.</p>
+        <ul>
+          <li>Fear of contamination</li>
+          <li>Checking things repeatedly</li>
+          <li>Arranging items symmetrically</li>
+          <li>Distress when rituals are not done</li>
+        </ul>
+        <p><em>If you experience these signs, consider speaking to a psychologist.</em></p>
+      </div>
+
+      <!-- Bipolar -->
+      <div class="card">
+        <div class="emoji">🎭</div>
+        <h2>Bipolar Disorder</h2>
+        <p>Involves extreme mood swings that include emotional highs (mania) and lows (depression), affecting daily functioning and relationships.</p>
+        <ul>
+          <li>Periods of high energy or euphoria</li>
+          <li>Risky behavior or impulsivity</li>
+          <li>Sudden sadness or hopelessness</li>
+          <li>Sleep disturbances</li>
+        </ul>
+        <p><em>If you experience these signs, consider speaking to a psychologist.</em></p>
+      </div>
+
+      <!-- ADHD -->
+      <div class="card">
+        <div class="emoji">🎯</div>
+        <h2>ADHD</h2>
+        <p>Attention Deficit Hyperactivity Disorder affects focus, impulsivity, and energy levels. It is often diagnosed in childhood but can last into adulthood.</p>
+        <ul>
+          <li>Trouble focusing or organizing</li>
+          <li>Fidgeting or restlessness</li>
+          <li>Interrupting conversations</li>
+          <li>Difficulty finishing tasks</li>
+        </ul>
+        <p><em>If you experience these signs, consider speaking to a psychologist.</em></p>
+      </div>
+
+      <!-- PTSD -->
+      <div class="card">
+        <div class="emoji">🌪️</div>
+        <h2>PTSD</h2>
+        <p>Post-Traumatic Stress Disorder can develop after experiencing a traumatic event, causing flashbacks, fear, and emotional numbness.</p>
+        <ul>
+          <li>Nightmares or flashbacks</li>
+          <li>Hypervigilance</li>
+          <li>Emotional detachment</li>
+          <li>Avoiding reminders of trauma</li>
+        </ul>
+        <p><em>If you experience these signs, consider speaking to a psychologist.</em></p>
+      </div>
+
+      <!-- Agoraphobia -->
+      <div class="card">
+        <div class="emoji">🧱</div>
+        <h2>Agoraphobia</h2>
+        <p>Agoraphobia is a type of anxiety disorder where a person fears being in situations or places that might be hard to escape or where help might not be available during a panic attack.</p>
+        <ul>
+          <li>Fear of crowds, public transport, or open spaces</li>
+          <li>Avoiding unfamiliar places or situations</li>
+          <li>Feeling trapped, helpless, or embarrassed</li>
+          <li>Panic symptoms (sweating, trembling, rapid heartbeat) when outside</li>
+        </ul>
+        <p><em>If you experience these signs, consider speaking to a psychologist.</em></p>
+      </div>
+
+      <!-- Excoriation -->
+      <div class="card">
+        <div class="emoji">🩹</div>
+        <h2>Excoriation</h2>
+        <p>This is a compulsive condition where someone repeatedly picks at their skin, often causing wounds or scarring. It’s related to OCD and is usually done in response to stress or anxiety.</p>
+        <ul>
+          <li>Repeatedly picking at healthy skin, scabs, or blemishes</li>
+          <li>Inability to stop picking, even when it causes pain</li>
+          <li>Skin damage such as bleeding or scars</li>
+          <li>Feeling tension before picking and relief after</li>
+        </ul>
+        <p><em>If you experience these signs, consider speaking to a psychologist.</em></p>
+      </div>
+
+      <!-- Autism Spectrum Disorder -->
+      <div class="card">
+        <div class="emoji">🧩</div>
+        <h2>Autism Spectrum Disorder (ASD)</h2>
+        <p>ASD is a developmental condition that affects how a person communicates, interacts, and behaves. People with autism may have different ways of learning, moving, or reacting to the world.</p>
+        <ul>
+          <li>Difficulty with eye contact and social interaction</li>
+          <li>Repetitive behaviors or routines</li>
+          <li>Intense focus on specific interests</li>
+          <li>Sensitivity to lights, sounds, or textures</li>
+        </ul>
+        <p><em>If you experience these signs, consider speaking to a psychologist.</em></p>
+      </div>
+
+      <!-- Learning Disorders -->
+      <div class="card">
+        <div class="emoji">📘</div>
+        <h2>Learning Disorders</h2>
+        <p>These are difficulties in learning skills like reading, writing, or math, even when intelligence is normal. These challenges are lifelong and need special support.</p>
+        <ul>
+          <li>Struggles with reading, spelling, or understanding text</li>
+          <li>Trouble writing neatly or organizing thoughts on paper</li>
+          <li>Difficulty understanding numbers or solving math problems</li>
+          <li>Slow work speed in reading or writing</li>
+        </ul>
+        <p><em>If you experience these signs, consider speaking to a psychologist.</em></p>
+      </div>
+
+      <!-- Anorexia Nervosa -->
+      <div class="card">
+        <div class="emoji">🥄</div>
+        <h2>Anorexia Nervosa</h2>
+        <p>Anorexia is an eating disorder where a person severely limits food intake due to a strong fear of gaining weight, even if they are very thin.</p>
+        <ul>
+          <li>Extreme fear of gaining weight</li>
+          <li>Eating very small portions or skipping meals</li>
+          <li>Seeing oneself as overweight even when underweight</li>
+          <li>Excessive exercise or obsession with body image</li>
+        </ul>
+        <p><em>If you experience these signs, consider speaking to a psychologist.</em></p>
+      </div>
+
+      <!-- Binge Eating Disorder -->
+      <div class="card">
+        <div class="emoji">🍽️</div>
+        <h2>Binge Eating Disorder</h2>
+        <p>This disorder involves eating large amounts of food in a short period of time, often in secret, and feeling out of control during the episodes.</p>
+        <ul>
+          <li>Eating large quantities of food very quickly</li>
+          <li>Eating even when not hungry</li>
+          <li>Feeling guilty, ashamed, or depressed after eating</li>
+          <li>Eating alone to hide behavior</li>
+        </ul>
+        <p><em>If you experience these signs, consider speaking to a psychologist.</em></p>
+      </div>
+
+    </div>
+
+    <!-- Bottom Buttons -->
+    <div class="action-buttons">
+      <a href="appointment.html" class="btn-appointment">📅 Book Appointment</a>
+      <a href="chatbot.html" class="btn-chatbot">💬 Talk to Chatbot</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      &copy; 2025 Psycle. All rights reserved.
+    </footer>
+
+  </body>
+</html>

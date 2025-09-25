@@ -1,0 +1,146 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="media/logo.png" />
+  <title>Psycle - Welcome</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      background: linear-gradient(135deg, #a8dff3, #fcefe3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Animated abstract circles */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.4;
+      filter: blur(70px);
+      z-index: 0;
+    }
+    .c1 { width: 350px; height: 350px; background: #6ec1e4; top: 10%; left: 15%; }
+    .c2 { width: 400px; height: 400px; background: #ffb6b9; bottom: 10%; right: 10%; }
+    .c3 { width: 250px; height: 250px; background: #ffd97d; top: 60%; left: 5%; }
+
+    /* Main content */
+    .content {
+      z-index: 2;
+      color: #2f2f2f;
+      max-width: 700px;
+      padding: 20px;
+    }
+
+    .content h1 {
+      font-size: clamp(2em, 6vw, 3.8em);
+      margin-bottom: 0.3em;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      word-wrap: break-word;
+    }
+
+    .content p {
+      font-size: clamp(1em, 3.5vw, 1.4em);
+      color: #444;
+      margin-bottom: 2em;
+      line-height: 1.5;
+    }
+
+    .main-btn {
+      padding: 14px 32px;
+      font-size: clamp(0.9em, 3vw, 1.2em);
+      background: linear-gradient(135deg, #6ec1e4, #57a8cd);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .main-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 25px rgba(110, 193, 228, 0.4);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .c1 { width: 280px; height: 280px; }
+      .c2 { width: 300px; height: 300px; }
+      .c3 { width: 200px; height: 200px; }
+    }
+
+    @media (max-width: 768px) {
+      .c1, .c2, .c3 {
+        filter: blur(50px);
+      }
+      .c1 { width: 200px; height: 200px; top: 5%; left: 10%; }
+      .c2 { width: 220px; height: 220px; bottom: 5%; right: 5%; }
+      .c3 { width: 140px; height: 140px; top: 65%; left: 8%; }
+      .content { max-width: 90%; }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+      .content h1 {
+        font-size: 1.8em;
+      }
+      .content p {
+        margin-bottom: 1.5em;
+        font-size: 1em;
+      }
+      .main-btn {
+        padding: 12px 24px;
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background floating circles -->
+  <div class="circle c1"></div>
+  <div class="circle c2"></div>
+  <div class="circle c3"></div>
+
+  <!-- Center content -->
+  <div class="content">
+    <h1>Welcome to Psycle</h1>
+    <p>Your peaceful space to breathe, feel, and begin healing.</p>
+    <button class="main-btn" onclick="location.href='dailycheck.html'">It's time to feel better</button>
+  </div>
+
+  <!-- GSAP Animations -->
+  <script>
+    gsap.from(".content h1", { duration: 1.2, y: -60, opacity: 0, ease: "power4.out" });
+    gsap.from(".content p", { duration: 1.2, y: 40, opacity: 0, delay: 0.5, ease: "power3.out" });
+    gsap.from(".main-btn", { duration: 1, scale: 0.7, opacity: 0, delay: 1.1, ease: "elastic.out(1, 0.5)" });
+
+    // Floating background shapes
+    gsap.to(".c1", { y: 60, x: 40, duration: 8, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    gsap.to(".c2", { y: -50, x: -30, duration: 10, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    gsap.to(".c3", { y: 40, x: 25, duration: 6, repeat: -1, yoyo: true, ease: "sine.inOut" });
+  </script>
+
+</body>
+</html>

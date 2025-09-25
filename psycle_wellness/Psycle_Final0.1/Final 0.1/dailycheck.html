@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="media/logo.png">
+  <title>Wellness Flow | Psycle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #c9e4f3, #fcefe3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      animation: slowPulse 8s ease-in-out infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes slowPulse {
+      0%, 100% { background-color: #e6f3f9; }
+      50% { background-color: #d0ecf8; }
+    }
+
+    /* Home Button */
+    .home-btn {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background:linear-gradient(135deg, #c9e4f3, #fcefe3);
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.6em 1em;
+      font-size: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      white-space: nowrap;
+    }
+
+    .home-btn::before {
+      content: "🏠";
+      font-size: 1.2em;
+    }
+
+    .home-btn:hover {
+      transform: scale(1.05);
+      background:linear-gradient(135deg, #c9e4f3, #fcefe3);;
+    }
+
+    /* Responsive home button */
+    @media (max-width: 768px) {
+      .home-btn {
+        padding: 0.5em 0.8em;
+        font-size: 0.9rem;
+      }
+      .home-btn::before {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .home-btn {
+        font-size: 0;
+        padding: 0.6em;
+        border-radius: 50%;
+        width: 46px;
+        height: 46px;
+      }
+      .home-btn::before {
+        font-size: 1.3rem;
+      }
+    }
+
+    .main-container {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 2rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      width: 95%;
+      max-width: 540px;
+      text-align: center;
+      transition: all 0.5s ease;
+      margin: 20px;
+    }
+
+    .question {
+      font-size: clamp(1.2rem, 4vw, 1.7rem);
+      margin-bottom: 25px;
+      color: #2a2a2a;
+      font-weight: 600;
+    }
+
+    .emoji-options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .emoji-button {
+      font-size: 2rem;
+      padding: 16px;
+      border: none;
+      background: linear-gradient(to right, #f0f4f8, #eef3f9);
+      border-radius: 18px;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.4s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 110px;
+      min-width: 90px;
+      max-width: 130px;
+      animation: floatUp 3s ease-in-out infinite;
+    }
+
+    @keyframes floatUp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .emoji-button:hover {
+      background: linear-gradient(to right, #dbeafe, #bae6fd);
+      transform: scale(1.08);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .emoji-icon { font-size: 2rem; }
+    .emoji-label {
+      font-size: 0.9rem;
+      margin-top: 6px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .summary {
+      display: none;
+      font-size: 1.05rem;
+      color: #333;
+      animation: fadeIn 1s ease forwards;
+      text-align: left;
+      word-wrap: break-word;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+    .summary h3 { margin-bottom: 20px; color: #2c3e50; text-align: center; }
+    .summary-item { margin: 10px 0; font-weight: 500; }
+
+    .solution-box {
+      margin-top: 30px;
+      padding: 20px;
+      background: #f9fbfd;
+      border-radius: 16px;
+      border: 1px solid #dbeafe;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+    .solution-box h4 { margin-bottom: 15px; color: #2563eb; }
+    .solution-box ul { padding-left: 18px; }
+    .solution-box li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+<a href="index.html" class="home-btn">Back</a>
+<audio id="clickSound"><source src="sounds/clickvoice.mp3" type="audio/mpeg"></audio>
+
+<div class="container-fluid d-flex justify-content-center align-items-center">
+  <div class="main-container">
+    <div class="question-box" id="questionBox">
+      <div class="question" id="questionText">How are you feeling?</div>
+      <div class="emoji-options" id="emojiOptions"></div>
+    </div>
+    <div class="summary" id="summaryBox"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const questions = [
+    { key: "Mood", question: "How are you feeling?", emojis: [
+      { icon:"😊", label:"Happy" },
+      { icon:"😢", label:"Sad" },
+      { icon:"😡", label:"Angry" },
+      { icon:"😰", label:"Anxious" },
+      { icon:"😐", label:"Neutral" },
+      { icon:"😴", label:"Tired" },
+      { icon:"🤯", label:"Overwhelmed" }
+    ]},
+    { key: "Sleep", question: "How was your sleep?", emojis: [
+      { label: "0-4 hrs", bar: "bar-fill-1" }, 
+      { label: "5-7 hrs", bar: "bar-fill-2" }, 
+      { label: "8+ hrs", bar: "bar-fill-3" }
+    ]},
+    { key: "Energy", question: "Your energy level?", emojis: [
+      { icon:"⚡", label:"Low" },
+      { icon:"⚡⚡", label:"Medium" },
+      { icon:"⚡⚡⚡", label:"High" }
+    ]},
+    { key: "Stress", question: "How stressed are you?", emojis: [
+      { icon:"😌", label:"Calm" },
+      { icon:"😟", label:"Worried" },
+      { icon:"😣", label:"Stressed" }
+    ]},
+    { key: "Focus", question: "Focus level?", emojis: [
+      { icon:"🎯", label:"Focused" },
+      { icon:"😐", label:"Okay" },
+      { icon:"😵‍💫", label:"Unfocused" }
+    ]}
+  ];
+
+  let current = 0;
+  const answers = {};
+  const questionText = document.getElementById("questionText");
+  const emojiOptions = document.getElementById("emojiOptions");
+  const questionBox = document.getElementById("questionBox");
+  const summaryBox = document.getElementById("summaryBox");
+  const clickSound = document.getElementById("clickSound");
+
+  function loadQuestion(index) {
+    const q = questions[index];
+    questionText.textContent = q.question;
+    emojiOptions.innerHTML = "";
+
+    q.emojis.forEach(choice => {
+      const btn = document.createElement("button");
+      btn.className = "emoji-button";
+
+      if (choice.icon) {
+        const icon = document.createElement("div");
+        icon.className = "emoji-icon";
+        icon.textContent = choice.icon;
+        const label = document.createElement("div");
+        label.className = "emoji-label";
+        label.textContent = choice.label;
+        btn.appendChild(icon);
+        btn.appendChild(label);
+        btn.onclick = () => { clickSound.currentTime = 0; clickSound.play(); handleAnswer(q.key, choice.label); };
+      } else {
+        const bar = document.createElement("div");
+        bar.className = `emoji-bar ${choice.bar}`;
+        btn.appendChild(bar);
+        const label = document.createElement("div");
+        label.className = "emoji-label";
+        label.textContent = choice.label;
+        btn.appendChild(label);
+        btn.onclick = () => { clickSound.currentTime = 0; clickSound.play(); handleAnswer(q.key, choice.label); };
+      }
+      emojiOptions.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(key, value) {
+    answers[key] = value;
+    setTimeout(() => {
+      current++;
+      if (current < questions.length) { loadQuestion(current); }
+      else { showSummary(); }
+    }, 400);
+  }
+
+  function getSuggestions() {
+    const suggestions = [];
+    if (answers.Mood === "Sad") suggestions.push("Try journaling your thoughts or watching an uplifting video.");
+    if (answers.Mood === "Anxious" || answers.Stress === "Stressed") suggestions.push("Try a 3-minute breathing exercise or listen to calming nature sounds.");
+    if (answers.Sleep === "10%") suggestions.push("Try going to bed earlier or reducing screen time before sleeping.");
+    if (answers.Sleep === "50%") suggestions.push("Consider a short nap or some light stretching before bed.");
+    if (answers.Sleep === "100%") suggestions.push("Great job! Try to keep a consistent sleep schedule.");
+    if (answers.Energy === "Low") suggestions.push("Light stretching or a short walk can help boost clarity.");
+    if (answers.Focus === "Unfocused") suggestions.push("Try the Pomodoro technique or a quick 5-minute reset.");
+    if (suggestions.length === 0) suggestions.push("You're doing great! Keep nurturing your wellness 🌿");
+    return suggestions;
+  }
+
+  function showSummary() {
+    questionBox.style.display = "none";
+    summaryBox.style.display = "block";
+    let html = "<h3>Your Wellness Summary</h3>";
+    for (let key in answers) { html += `<div class="summary-item"><strong>${key}</strong>: ${answers[key]}</div>`; }
+    const suggestions = getSuggestions();
+    html += `<div class="solution-box"><h4>🌟 Personalized Suggestions:</h4><ul>`;
+    suggestions.forEach(s => { html += `<li>${s}</li>`; });
+    html += `</ul></div>`;
+    summaryBox.innerHTML = html;
+    setTimeout(() => { window.location.href = "breathe.html"; }, 5000);
+  }
+
+  loadQuestion(current);
+</script>
+</body>
+</html>

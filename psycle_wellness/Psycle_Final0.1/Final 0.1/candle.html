@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/png" href="media/logo.png">
+  <title>Candle of Thought | Psycle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(135deg, #c9e4f3, #fcefe3);
+      font-family: 'Crimson Pro', serif;
+      overflow: hidden;
+      color: #003344;
+    }
+
+    .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: float 12s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .candle-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      z-index: 2;
+    }
+
+    .candle {
+      width: 30px;
+      height: 160px;
+      margin: 0 auto;
+      background: #eaf6ff;
+      border-radius: 8px;
+      position: relative;
+      animation: burn 7s linear forwards;
+      box-shadow: inset 0 0 6px #bbd4e3;
+    }
+
+    .flame {
+      width: 20px;
+      height: 60px;
+      background: radial-gradient(circle, #fff7ad, #ff9900, rgba(255, 255, 255, 0.1));
+      border-radius: 50%;
+      animation: flicker 1s infinite ease-in-out;
+      filter: blur(1px);
+      position: absolute;
+      top: -70px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 40px 20px rgba(255, 200, 0, 0.3);
+    }
+
+    @keyframes flicker {
+      0% { opacity: 0.8; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+      100% { opacity: 0.85; transform: scaleY(0.95); }
+    }
+
+    @keyframes burn {
+      0% { height: 160px; }
+      100% { height: 0; }
+    }
+
+    .candle-base {
+      width: 50px;
+      height: 15px;
+      margin: 10px auto 0;
+      background: rgba(0, 0, 0, 0.08);
+      border-radius: 50%;
+    }
+
+    .message {
+      margin-top: 30px;
+      font-size: 1.4rem;
+      color: #003344;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid #003344;
+      width: 0;
+      animation: none;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    /* Buttons */
+    .btn {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.4);
+      color: #003344;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      padding: 8px 16px;
+      font-size: 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      backdrop-filter: blur(6px);
+      font-family: 'Crimson Pro', serif;
+    }
+
+    .btn:hover {
+      background: #003344;
+      color: white;
+    }
+
+    .gaze-btn {
+      top: 20px;
+      left: 20px;
+    }
+
+    .skip-btn {
+      top: 20px;
+      right: 20px;
+    }
+
+    .restart-btn {
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    @media screen and (max-width: 768px) {
+      .message {
+        font-size: 1rem;
+      }
+      .btn {
+        font-size: 12px;
+        padding: 6px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Gaze Button -->
+  <a class="btn gaze-btn" href="gazeflow.html">Back</a>
+
+  <!-- Skip Button -->
+  <a class="btn skip-btn" href="resethub.html">Skip</a>
+
+  <!-- Restart Button -->
+  <button class="btn restart-btn" onclick="restart()">Restart</button>
+
+  <!-- Particles Background -->
+  <div class="particles" aria-hidden="true"></div>
+
+  <!-- Candle Centerpiece -->
+  <div class="candle-container">
+    <div class="flame" id="flame"></div>
+    <div class="candle" id="candle"></div>
+    <div class="candle-base"></div>
+    <div class="message" id="message"></div>
+  </div>
+
+  <!-- Candle crackle sound -->
+  <audio id="bgAudio" autoplay loop>
+    <source src="assets/candle_crackle.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Scripts -->
+  <script>
+    const flame = document.getElementById("flame");
+    const candle = document.getElementById("candle");
+    const message = document.getElementById("message");
+    const audio = document.getElementById("bgAudio");
+
+    const quotes = [
+      "“The storm calms. The light stays.”",
+      "“Even in darkness, there is glow within.”",
+      "“You are the warmth you’ve been seeking.”",
+      "“Every flicker is hope refusing to fade.”",
+      "“Stillness is strength in disguise.”"
+    ];
+
+    function generateParticles() {
+      const container = document.querySelector(".particles");
+      for (let i = 0; i < 30; i++) {
+        let p = document.createElement("div");
+        p.className = "particle";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.top = Math.random() * 100 + "vh";
+        p.style.animationDuration = (10 + Math.random() * 10) + "s";
+        container.appendChild(p);
+      }
+    }
+
+    function showQuoteAndRedirect() {
+      const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+      message.textContent = randomQuote;
+      message.style.animation = "typing 5s steps(40, end) forwards";
+
+      // Redirect after 8 seconds
+      setTimeout(() => {
+        window.location.href = "resethub.html";
+      }, 8000);
+    }
+
+    function restart() {
+      message.style.animation = "none";
+      message.offsetHeight; // reset animation
+      message.textContent = "";
+      flame.style.display = "block";
+      candle.style.animation = "none";
+      candle.offsetHeight; // reset animation
+      candle.style.animation = "burn 7s linear forwards";
+
+      setTimeout(() => {
+        flame.style.display = "none";
+        showQuoteAndRedirect();
+      }, 7000);
+    }
+
+    window.onload = () => {
+      generateParticles();
+      audio.volume = 0.3;
+      setTimeout(() => {
+        flame.style.display = "none";
+        showQuoteAndRedirect();
+      }, 7000);
+    };
+  </script>
+</body>
+</html>

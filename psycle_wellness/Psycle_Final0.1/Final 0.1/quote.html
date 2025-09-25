@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="media/logo.png">
+  <title>Calming Quote - Psycle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora&family=Quicksand&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #fdfcfb, #e2d1c3);
+      font-family: 'Lora', serif;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    .container {
+      background-color: rgba(255, 255, 255, 0.5);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      max-width: 600px;
+      animation: fadeIn 2s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .quote {
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+      transition: all 0.4s ease;
+      line-height: 1.6;
+    }
+
+    .button {
+      padding: 10px 25px;
+      background-color: #b8d8c7;
+      color: white;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-family: 'Quicksand', sans-serif;
+      margin: 5px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .button:hover {
+      background-color: #9bcdb2;
+    }
+
+    .nav-buttons {
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="quote" id="quoteBox">“Just when the caterpillar thought the world was over, it became a butterfly.”</div>
+    <button class="button" onclick="newQuote()">🌿 Show Another</button>
+    <br>
+    <button class="button" onclick="location.href='calmgame.html'">🎨 Try Calm Game</button>
+  </div>
+
+  <div class="nav-buttons">
+    <a href="emotionalecho.html" class="button" style="background-color: #4db6ac;">🎯Emotion To Motivation</a>
+    <a href="breathe.html" class="button" style="background-color: #957DAD;">🧘 Back to Meditation</a>
+  </div>
+
+  <script>
+    // Global variable to hold all quotes
+    let quotesData = [];
+
+    // Reference to the quote display box
+    const quoteBox = document.getElementById("quoteBox");
+
+    // Step 1: Fetching quotes from your MockAPI
+    fetch("https://6880ccc6f1dcae717b638813.mockapi.io/api/psycle/quotes")
+      .then(res => res.json())
+      .then(data => {
+        quotesData = data; // Save fetched quotes into global variable
+        showRandomQuote(); // Show a random quote on page load
+      })
+      .catch(error => {
+        quoteBox.innerText = "Error loading quotes. Try again later.";
+        console.error("API fetch error:", error);
+      });
+
+    // Step 2: Function to display a random quote
+    function showRandomQuote() {
+      if (quotesData.length > 0) {
+        const randomIndex = Math.floor(Math.random() * quotesData.length);
+        const selected = quotesData[randomIndex];
+
+        // Replace this line if your field name is not 'quote' or 'author'
+        quoteBox.innerHTML = `“${selected.quote}”<br><small>- ${selected.author || "Anonymous"}</small>`;
+      } else {
+        quoteBox.innerText = "No quotes available.";
+      }
+    }
+
+    // Step 3: Button click triggers this function
+    function newQuote() {
+      showRandomQuote(); // Display new random quote
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="media/logo.png">
+  <title>Mood Media | Psycle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Nunito&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #dbeafe, #fce7f3);
+      color: #333;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .emoji-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 30px 0;
+    }
+    .emoji-btn {
+      font-size: 2rem;
+      padding: 15px;
+      border: none;
+      background: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+    .emoji-btn:hover {
+      transform: scale(1.1);
+    }
+    .media-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      margin-top: 40px;
+      animation: fadeIn 1s ease forwards;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .card img {
+      width: 100%;
+      max-height: 350px;
+      border-radius: 15px;
+      margin-top: 15px;
+      object-fit: contain;
+    }
+    iframe {
+      width: 100%;
+      height: 352px;
+      border: none;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    /* Top fixed buttons */
+    .top-buttons {
+      position: fixed;
+      top: 15px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 1000;
+    }
+    .back-btn, .next-btn {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #dbeafe, #fce7f3); /* matches theme (indigo tone from gradient) */
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      transition: background 0.3s ease;
+    }
+    .back-btn:hover, .next-btn:hover {
+      background:linear-gradient(135deg, #dbeafe, #fce7f3);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+      .emoji-btn {
+        font-size: 1.6rem;
+      }
+      .back-btn, .next-btn {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top fixed buttons -->
+  <div class="top-buttons">
+    <button class="back-btn" onclick="window.location.href='resethub.html'">Back</button>
+    <button class="next-btn" onclick="window.location.href='hope.html'">Next</button>
+  </div>
+
+  <h1>Select Your Mood 🎧</h1>
+
+  <div class="emoji-row">
+    <button class="emoji-btn" onclick="showMedia('sad')">😢</button>
+    <button class="emoji-btn" onclick="showMedia('happy')">😄</button>
+    <button class="emoji-btn" onclick="showMedia('romantic')">😍</button>
+    <button class="emoji-btn" onclick="showMedia('calm')">😌</button>
+    <button class="emoji-btn" onclick="showMedia('angry')">😠</button>
+    <button class="emoji-btn" onclick="showMedia('anxious')">😰</button>
+    <button class="emoji-btn" onclick="showMedia('nostalgic')">🕰️</button>
+    <button class="emoji-btn" onclick="showMedia('energetic')">⚡</button>
+    <button class="emoji-btn" onclick="showMedia('lonely')">🥺</button>
+    <button class="emoji-btn" onclick="showMedia('stressed')">😫</button>
+    <button class="emoji-btn" onclick="showMedia('hopeful')">🌈</button>
+  </div>
+
+  <div id="mediaSection" class="media-section">
+    <div class="card" id="songCard">
+      <h2 id="songTitle">Song Title</h2>
+      <p id="songArtist">Artist Name</p>
+      <iframe id="spotifyPlayer" src="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+
+    <div class="card" id="movieCard">
+      <h2 id="movieTitle">Movie Title</h2>
+      <p><strong>Genre:</strong> <span id="movieGenre"></span></p>
+      <p><strong>Description:</strong> <span id="movieDesc"></span></p>
+      <img id="movieImage" src="" alt="Movie Poster">
+    </div>
+  </div>
+
+  <script>
+    const mediaData = {
+      sad: {
+        song: {
+          title: "Tujhse Naraz Nahi Zindagi",
+          artist: "Lata Mangeshkar",
+          spotify: "https://open.spotify.com/embed/track/0arC3TMvA9Ti654FX055lJ?utm_source=generator"
+        },
+        movie: {
+          title: "Wonder",
+          genre: "Drama",
+          desc: "Inspires empathy and kindness in a touching way.",
+          image: "media/wonder.png"
+        }
+      },
+      happy: {
+        song: {
+          title: "Dhadkan",
+          artist: "Devrath Sharma",
+          spotify: "https://open.spotify.com/embed/track/7cV3ELuq3GpLaFu8ZrmjME?utm_source=generator"
+        },
+        movie: {
+          title: "The Pursuit of Happyness",
+          genre: "Drama",
+          desc: "Inspiring journey of determination and hope.",
+          image: "media/thepursuitofhappyness.png"
+        }
+      },
+      romantic: {
+        song: {
+          title: "Tum Mile",
+          artist: "Neeraj Shridhar",
+          spotify: "https://open.spotify.com/embed/track/1EjxJHY9A6LMOlvyZdwDly?utm_source=generator"
+        },
+        movie: {
+          title: "A Cinderella Story",
+          genre: "Rom-Com",
+          desc: "Teen fairytale with a modern romantic twist.",
+          image: "media/cinderella.png"
+        }
+      },
+      calm: {
+        song: {
+          title: "Chidiya",
+          artist: "vilen",
+          spotify: "https://open.spotify.com/embed/track/0aoN9BQostK81IFddJn8Ej?utm_source=generator"
+        },
+        movie: {
+          title: "The Secret Garden",
+          genre: "Fantasy",
+          desc: "A peaceful, magical journey of healing.",
+          image: "media/secretgarden.png"
+        }
+      },
+      angry: {
+        song: {
+          title:  "Barish",
+          artist: "Ash King",
+          spotify: "https://open.spotify.com/embed/track/4FeiicaPWhZZusS1rddYdc?utm_source=generator"
+        },
+        movie: {
+          title: "Joker",
+          genre: "Psychological Thriller",
+          desc: "Dark, intense portrait of frustration and breakdown.",
+          image: "media/joker.png"
+        }
+      },
+      anxious: {
+        song: {
+          title: "Ishq",
+          artist: "Faheem Abdullah",
+          spotify: "https://open.spotify.com/embed/track/1hlbywc8Jhl1FFqJxAMabE?utm_source=generator"
+        },
+        movie: {
+          title: "Inside Out",
+          genre: "Animation",
+          desc: "A beautiful exploration of feelings and self-awareness.",
+          image: "media/insideout.png"
+        }
+      },
+      nostalgic: {
+        song: {
+          title: "Sooraj Dooba Hain",
+          artist: "Amaal Malik",
+          spotify: "https://open.spotify.com/embed/track/48pyUxg9RYuwie5M9R7qRn?utm_source=generator"
+        },
+        movie: {
+          title: "Matilda",
+          genre: "Fantasy",
+          desc: "A heartwarming story about a brilliant young girl.",
+          image: "media/matilda.png"
+        }
+      },
+      energetic: {
+        song: {
+          title: "Believer",
+          artist: "Imagine Dragons",
+          spotify: "https://open.spotify.com/embed/track/0pqnGHJpmpxLKifKRmU6WP?utm_source=generator"
+        },
+        movie: {
+          title: "Spider-Man: Into the Spider-Verse",
+          genre: "Action/Animation",
+          desc: "High-energy visuals and motivational themes.",
+          image: "media/spiderman.png"
+        }
+      },
+      lonely: {
+        song: {
+          title: "Amplifier",
+          artist: "Imran Khan",
+          spotify: "https://open.spotify.com/embed/track/3f8t2LZGYtdNQh8SNEiZcG?utm_source=generator"
+        },
+        movie: {
+          title: "Cast Away",
+          genre: "Drama/Adventure",
+          desc: "A tale of survival and solitude.",
+          image: "media/castaway.png"
+        }
+      },
+      stressed: {
+        song: {
+          title: "One Love",
+          artist: "Shubh",
+          spotify: "https://open.spotify.com/embed/track/5ZLkihi6DVsHwDL3B8ym1t?utm_source=generator"
+        },
+        movie: {
+          title: "Eat Pray Love",
+          genre: "Drama",
+          desc: "A journey of self-discovery and stress relief.",
+          image: "media/eatpraylove.png"
+        }
+      },
+      hopeful: {
+        song: {
+          title: "Jaanan",
+          artist: "Hadiqa Kiani",
+          spotify: "https://open.spotify.com/embed/track/3aHfL9OqTkIUwziTCByE9Z?utm_source=generator"
+        },
+        movie: {
+          title: "Life of Pi",
+          genre: "Adventure/Drama",
+          desc: "A spiritual and hopeful tale of survival.",
+          image: "media/lifeofpi.png"
+        }
+      }
+    };
+
+    function showMedia(mood) {
+      const section = document.getElementById("mediaSection");
+      const data = mediaData[mood];
+
+      document.getElementById("songTitle").innerText = data.song.title;
+      document.getElementById("songArtist").innerText = data.song.artist;
+      document.getElementById("spotifyPlayer").src = data.song.spotify;
+
+      document.getElementById("movieTitle").innerText = data.movie.title;
+      document.getElementById("movieGenre").innerText = data.movie.genre;
+      document.getElementById("movieDesc").innerText = data.movie.desc;
+      document.getElementById("movieImage").src = data.movie.image;
+
+      section.style.display = "flex";
+    }
+  </script>
+</body>
+</html>
